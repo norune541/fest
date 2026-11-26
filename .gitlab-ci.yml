@@ -6,7 +6,7 @@ workflow:
     - if: '$CI_COMMIT_BRANCH'
     - if: '$CI_COMMIT_TAG'
 
-stages: [prepare, verify, build]
+stages: [prepare, verify, api, build]
 
 default:
   image: oven/bun:1.4.2-alpine
@@ -39,6 +39,44 @@ backend:verify:
     - bun run backend:lint
     - bun run backend:test
     - bun run backend:build
+  artifacts:
+    paths:
+      - backend/dist/
+      - shared/dist/
+    expire_in: 1 hour
+
+api:generate:
+  stage: api
+  needs:
+    - job: backend:verify
+      artifacts: true
+  services:
+    - name: postgres:16.15-alpine3.23
+      alias: db
+  variables:
+    DATABASE_URL: postgresql://ci:ci@db:5432/ci?schema=public
+    JWT_SECRET: ci-only-secret-value-longer-than-thirty-two-characters
+    POSTGRES_DB: ci
+    POSTGRES_USER: ci
+    POSTGRES_PASSWORD: ci
+  script:
+    - |
+      set -e
+      bun backend/dist/main.js > /tmp/backend.log 2>&1 &
+      api_pid=$!
+      trap 'kill "$api_pid" 2>/dev/null || true' EXIT
+
+      for attempt in $(seq 1 30); do
+        if bun -e "fetch('http://localhost:3000/api-json').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"; then
+          bun run api:generate
+          git diff --exit-code -- shared/src/types/api.d.ts
+          exit 0
+        fi
+        sleep 1
+      done
+
+      cat /tmp/backend.log
+      exit 1
 
 frontend:verify:
   stage: verify
@@ -67,7 +105,11 @@ frontend:verify:
 
 backend:image:
   extends: .build-image
-  needs: ['backend:verify']
+  needs:
+    - job: backend:verify
+      artifacts: false
+    - job: api:generate
+      artifacts: false
   script:
     - >-
       buildctl-daemonless.sh build
@@ -82,7 +124,11 @@ backend:image:
 
 frontend:image:
   extends: .build-image
-  needs: ['frontend:verify']
+  needs:
+    - job: frontend:verify
+      artifacts: false
+    - job: api:generate
+      artifacts: false
   script:
     - >-
       buildctl-daemonless.sh build

@@ -11,7 +11,13 @@
 
 ## Skills
 
-- Before starting each task, review the available skills and read any `SKILL.md` directly relevant to the request. Apply its guidance alongside the project conventions.
+- Before addressing each user request, classify its scope and consult the matching skill group under `.agents/skills/`:
+  - `backend/` for NestJS modules and endpoints, authentication, persistence/Prisma, backend tests, API contracts, CI/CD, Docker, deployment, and infrastructure.
+  - `frontend/` for browser, mobile, and desktop interfaces; React, components, UX, accessibility, visual design, styling, and motion.
+  - `product/` for product discovery, user/problem research, requirements, prioritization, product strategy, and business models.
+- Read only the `SKILL.md` files relevant to the request, plus their referenced local guidance when needed. Also read any nested `AGENTS.md` that applies to the target.
+- For work spanning groups, consult each relevant group. Classify by the work being requested, not only by the technology mentioned.
+- The `product/` group is currently empty: use the supplied brief and project rules for product work, and do not substitute an unrelated backend or frontend skill.
 
 ## Mandatory Workflow
 
