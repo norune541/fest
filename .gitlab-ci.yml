@@ -31,7 +31,7 @@ backend:verify:
       artifacts: true
   variables:
     # Prisma config requires DATABASE_URL during generate; generation does not connect to the database.
-    DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci?schema=public
+    DATABASE_URL: postgresql://ci:ci@localhost:5432/ci?schema=public
   script:
     - cd backend
     - bunx prisma generate --config prisma7.config.ts
