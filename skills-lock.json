@@ -1,0 +1,229 @@
+{
+  "version": 2,
+  "skills": {
+    "ai-chat-tool-panel-ui": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/15-ai-chat-tool-panel-ui/SKILL.md",
+      "computedHash": "071c66bd358bd110e6fbb3ccddb024d1a66706360635866113164977703d0919"
+    },
+    "card-dashboard-ui": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/05-card-dashboard-ui/SKILL.md",
+      "computedHash": "23b1927bc7a119772f0581e1c7db47255c9e9d2a65a3a594bf0f58f524d49508"
+    },
+    "classic-windows-form-ui": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/16-classic-windows-form-ui/SKILL.md",
+      "computedHash": "4cde180e68a4ac19d33012c3189f412d28d862590714e317c4451ba8b37a8511"
+    },
+    "claymorphism-ui": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/19-claymorphism-ui/SKILL.md",
+      "computedHash": "5436945eac033a1096275c1c9107acc322d0f8635d3bdeccc8454155671f400c"
+    },
+    "command-palette-ui": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/04-command-palette-ui/SKILL.md",
+      "computedHash": "023157ec53779af3ef1566f1c7807a3fcf935d51700315284ac27a7a6c0d99d3"
+    },
+    "cyberpunk-hud-ui": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/17-cyberpunk-hud-ui/SKILL.md",
+      "computedHash": "48a65e649bc540a68c49aa2f3b19ea3c899d2eaaeef979d01b669bd093d6725f"
+    },
+    "dark-developer-ui": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/02-dark-developer-ui/SKILL.md",
+      "computedHash": "b2fb7b634b8a03ad478cff1114dc9a3db3291913945d078fc78bda7cf8040cac"
+    },
+    "data-table-admin-ui": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/14-data-table-admin-ui/SKILL.md",
+      "computedHash": "d6496eb4127dc1b109f77e2652d942b845ab3e7312f8271675e7babb58063e22"
+    },
+    "desktop-ui-design": {
+      "source": "bateau84/skills",
+      "commit": "31da1c1c9d433ee0c371316dc30d6b1226f2c005",
+      "sourceType": "github",
+      "skillPath": "skills/desktop-ui-design/SKILL.md",
+      "computedHash": "712b13375028198261bb92147ba90e648c27b89e52c7cf53fc904e2a7980cb55"
+    },
+    "devops-engineer": {
+      "source": "Jeffallan/claude-skills",
+      "commit": "d98d06edb54c25cfb94017c0ef830342a34a43ba",
+      "sourceType": "github",
+      "skillPath": "plugin/skills/devops-engineer/SKILL.md",
+      "computedHash": "a2df2992303b024a1f6c3f40bf28b2bd359087d3a43c9956665ebdffd7787cd5"
+    },
+    "floating-tool-window": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/11-floating-tool-window/SKILL.md",
+      "computedHash": "acca85762d26879b031ccc8743b77f6d76029d3d67abe93291495f633ab40c5b"
+    },
+    "fluent-windows-11-ui": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/07-fluent-windows-11-ui/SKILL.md",
+      "computedHash": "4d7cc26438923628c6e872635a736c51cf654c332bf606e50af5c24956f3b0d0"
+    },
+    "glassmorphism-dashboard": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/01-glassmorphism-dashboard/SKILL.md",
+      "computedHash": "c762543f48505b63043bfcb4d128dc8bd9689bb07251bc163109f8f16cbfbdef"
+    },
+    "gsap-framer-scroll-animation": {
+      "source": "github/awesome-copilot",
+      "commit": "93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf",
+      "sourceType": "github",
+      "skillPath": "skills/gsap-framer-scroll-animation/SKILL.md",
+      "computedHash": "6f961345a9756be8fefecdf309dcb9fb5bd5652033ebaed4e77d3ec2c49ccfb2"
+    },
+    "hallmark": {
+      "source": "Nutlope/hallmark",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "sourceType": "github",
+      "skillPath": "skills/hallmark/SKILL.md",
+      "computedHash": "e5d4ee5cf0af2dcc81a23ef49b587fbfd71236ff9f9df9da12d3bf347e26e572"
+    },
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "commit": "9e460a87ef338ee9d12c7beed8fedc597a5af5f7",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "computedHash": "b89bce2429b2b581d38620af9b555e2b4762b12f6f4f61fb07fba7757a284b3e"
+    },
+    "kanban-board-ui": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/09-kanban-board-ui/SKILL.md",
+      "computedHash": "9bc8645463ca676c137480598b7db7cd8235dfc89d6ce23419493cc66c6233f4"
+    },
+    "landing-page-accessibility": {
+      "source": "Paldom/landing-page-builder-skills",
+      "commit": "0c04e0a63323a7d0728b8183070f3e55c6de9d95",
+      "sourceType": "github",
+      "skillPath": "skills/landing-page-accessibility/SKILL.md",
+      "computedHash": "346143dd4ee1541ced688cdcf0c38afb45a7d4a870b62e4cfaf239da28e42fcb"
+    },
+    "landing-page-art-direction": {
+      "source": "Paldom/landing-page-builder-skills",
+      "commit": "0c04e0a63323a7d0728b8183070f3e55c6de9d95",
+      "sourceType": "github",
+      "skillPath": "skills/landing-page-art-direction/SKILL.md",
+      "computedHash": "d902c1935def576c6198ad629f3a748696df2806e1e143b773d305afea0f41d9"
+    },
+    "landing-page-structure": {
+      "source": "Paldom/landing-page-builder-skills",
+      "commit": "0c04e0a63323a7d0728b8183070f3e55c6de9d95",
+      "sourceType": "github",
+      "skillPath": "skills/landing-page-structure/SKILL.md",
+      "computedHash": "574aed14fbb0df41adba40513b11f93e6cc75f5a9d2008ff05aa78430a9d7fd4"
+    },
+    "minimal-sidebar-ui": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/03-minimal-sidebar-ui/SKILL.md",
+      "computedHash": "683cb6e26932d73cbae257186e9633dba04084d7a772e8712030568db87b2e0b"
+    },
+    "mobile-design": {
+      "source": "RubenGlez/mobile-design",
+      "commit": "9d220f76b21e83ae9a48f0adaf64842d08fac56e",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "bcb440b288e40b2548716d985d6d6f2067ca3139e80b3a38693de78a65e98d20"
+    },
+    "neo-brutalism-ui": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/18-neo-brutalism-ui/SKILL.md",
+      "computedHash": "65af9299cc1f6ac6a59df04eb38ade85cade07613f2063c107a7600d2a84ead3"
+    },
+    "neumorphism-ui": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/06-neumorphism-ui/SKILL.md",
+      "computedHash": "3960c419851b70585b10fda1401e7d8a90f1e531270460be6269b3fea403194c"
+    },
+    "scroll-motion": {
+      "source": "Paldom/landing-page-builder-skills",
+      "commit": "0c04e0a63323a7d0728b8183070f3e55c6de9d95",
+      "sourceType": "github",
+      "skillPath": "skills/scroll-motion/SKILL.md",
+      "computedHash": "7b0da1bf75aee53f8b7dd6e91092d5dba288fd042dc2f2af4f66c22f9cff3650"
+    },
+    "settings-first-ui": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/13-settings-first-ui/SKILL.md",
+      "computedHash": "a7ca62a568c67e6bc530b5ff7a7483039274c2468b533b7b2258249d1ba85cfd"
+    },
+    "shadcn": {
+      "source": "shadcn-ui/ui",
+      "commit": "055aa6b7837b1808456a24beb4c97a677864aa82",
+      "sourceType": "github",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "computedHash": "388962d16c7a4f13aaeee0d8f128e50a87df8553d42ef7988c39c0e1c74a40e8"
+    },
+    "split-panel-workspace": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/08-split-panel-workspace/SKILL.md",
+      "computedHash": "f4cc2a1b48779cae17c82f748cb25da74a22fa8d388c53166eaff975d5f64a94"
+    },
+    "terminal-gui-hybrid": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/10-terminal-gui-hybrid/SKILL.md",
+      "computedHash": "07b7c16b26518a58d58d5476eb97259d40873441ad79936d2a2fd3b59065c102"
+    },
+    "visual-design-system": {
+      "source": "Paldom/landing-page-builder-skills",
+      "commit": "0c04e0a63323a7d0728b8183070f3e55c6de9d95",
+      "sourceType": "github",
+      "skillPath": "skills/visual-design-system/SKILL.md",
+      "computedHash": "37b358c7cb34cfd981c88befcb24774733350f3211e99d3febce3d556a95675f"
+    },
+    "web-ui-design": {
+      "source": "bateau84/skills",
+      "commit": "31da1c1c9d433ee0c371316dc30d6b1226f2c005",
+      "sourceType": "github",
+      "skillPath": "skills/web-ui-design/SKILL.md",
+      "computedHash": "8852e3fc304792dea18f63d5f5d4b42857461caba67632a0933e88689ad2f306"
+    },
+    "workspace-ui": {
+      "source": "umutc6230/ui-design-skills-pack",
+      "commit": "b6504441a349828727fcf15a06ca97fdb9222bfe",
+      "sourceType": "github",
+      "skillPath": "skills/12-workspace-ui/SKILL.md",
+      "computedHash": "b958ed3f7f8237700744a7face1cdaf14b44d0efde66087e476b095c96776e1e"
+    }
+  }
+}

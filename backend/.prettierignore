@@ -1,0 +1,89 @@
+# Dependencies
+**/node_modules/
+**/.pnp/
+**/.yarn/
+**/.pnpm-store/
+
+# Build outputs
+**/dist/
+**/build/
+**/out/
+**/target/
+**/.next/
+**/.nuxt/
+**/.output/
+**/.vercel/
+**/.netlify/
+**/storybook-static/
+
+# Generated files
+**/generated/
+**/coverage/
+**/*.generated.*
+**/prisma/generated/
+
+# Cache
+**/.cache/
+**/.turbo/
+**/.parcel-cache/
+**/.vite/
+**/.eslintcache/
+**/.next/
+
+# Environment and secrets
+**/.env
+**/.env.*
+**/secrets/
+**/.secrets/
+
+# Logs
+**/*.log
+**/logs/
+
+# Tests output
+**/test-results/
+**/playwright-report/
+**/.nyc_output/
+
+# Temporary files
+**/tmp/
+**/temp/
+**/*.tmp
+**/*.temp
+**/*.swp
+**/*.swo
+
+# Lockfiles
+**/bun.lock
+**/bun.lockb
+**/package-lock.json
+**/pnpm-lock.yaml
+**/yarn.lock
+
+# Git
+**/.git/
+
+# IDE and OS
+**/.idea/
+**/.vscode/
+**/.DS_Store
+**/Thumbs.db
+
+# Documentation output
+**/site/
+**/docs/.vitepress/dist/
+
+# Binary files
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.gif
+**/*.webp
+**/*.ico
+**/*.pdf
+**/*.zip
+**/*.gz
+**/*.woff
+**/*.woff2
+**/*.ttf
+**/*.eot

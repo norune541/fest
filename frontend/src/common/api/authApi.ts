@@ -1,0 +1,27 @@
+import type { paths } from '@fest/shared';
+import { publicApi } from './publicApi';
+
+type LoginInput = paths['/api/auth/login']['post']['requestBody']['content']['application/json'];
+type RegisterInput = paths['/api/auth/register']['post']['requestBody']['content']['application/json'];
+type LoginResponse = paths['/api/auth/login']['post']['responses'][201]['content']['application/json'];
+type RegisterResponse = paths['/api/auth/register']['post']['responses'][201]['content']['application/json'];
+
+function errorMessage(error: unknown): string {
+  if (typeof error === 'object' && error !== null && 'message' in error) {
+    const message = error.message;
+    return Array.isArray(message) ? message.join(', ') : String(message);
+  }
+  return 'Не удалось выполнить запрос. Попробуйте ещё раз.';
+}
+
+export async function login(input: LoginInput): Promise<LoginResponse> {
+  const { data, error } = await publicApi.POST('/api/auth/login', { body: input });
+  if (error) throw new Error(errorMessage(error));
+  return data;
+}
+
+export async function register(input: RegisterInput): Promise<RegisterResponse> {
+  const { data, error } = await publicApi.POST('/api/auth/register', { body: input });
+  if (error) throw new Error(errorMessage(error));
+  return data;
+}
