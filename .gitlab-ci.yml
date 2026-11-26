@@ -1,0 +1,110 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS'
+      when: never
+    - if: '$CI_COMMIT_BRANCH'
+    - if: '$CI_COMMIT_TAG'
+
+stages: [prepare, verify, build, scan]
+
+default:
+  image: oven/bun:1.4.2-alpine
+  interruptible: true
+  before_script:
+    - bun install --frozen-lockfile
+
+shared:build:
+  stage: prepare
+  script:
+    - bun run shared:build
+
+  artifacts:
+    paths:
+      - shared/dist/
+    expire_in: 1 hour
+
+backend:verify:
+  stage: verify
+  needs:
+    - job: shared:build
+      artifacts: true
+  script:
+    - bun run backend:lint
+    - bun run backend:test
+    - bun run backend:build
+
+frontend:verify:
+  stage: verify
+  needs:
+    - job: shared:build
+      artifacts: true
+  script:
+    - bun run frontend:lint
+    - bun run frontend:build
+
+.build-image:
+  stage: build
+  image:
+    name: moby/buildkit:v0.35.0-rootless
+    entrypoint: ['']
+  variables:
+    BUILDKITD_FLAGS: --oci-worker-no-process-sandbox
+    DOCKER_CONFIG: '$CI_PROJECT_DIR/.docker'
+  before_script:
+    - mkdir -p "$DOCKER_CONFIG"
+    - 'REGISTRY_AUTH=$(printf "%s:%s" "$CI_REGISTRY_USER" "$CI_REGISTRY_PASSWORD" | base64 | tr -d "\n")'
+    - 'printf "{\"auths\":{\"%s\":{\"auth\":\"%s\"}}}\n" "$CI_REGISTRY" "$REGISTRY_AUTH" > "$DOCKER_CONFIG/config.json"'
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_COMMIT_TAG'
+
+backend:image:
+  extends: .build-image
+  needs: ['backend:verify']
+  script:
+    - >-
+      buildctl-daemonless.sh build
+      --frontend dockerfile.v0
+      --local context="$CI_PROJECT_DIR"
+      --local dockerfile="$CI_PROJECT_DIR"
+      --opt filename=backend/Dockerfile
+      --opt target=production
+      --output type=image,name="$CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHA",push=true
+      --import-cache type=registry,ref="$CI_REGISTRY_IMAGE/backend:buildcache"
+      --export-cache type=registry,ref="$CI_REGISTRY_IMAGE/backend:buildcache",mode=max
+
+frontend:image:
+  extends: .build-image
+  needs: ['frontend:verify']
+  script:
+    - >-
+      buildctl-daemonless.sh build
+      --frontend dockerfile.v0
+      --local context="$CI_PROJECT_DIR"
+      --local dockerfile="$CI_PROJECT_DIR"
+      --opt filename=frontend/Dockerfile
+      --opt target=production
+      --opt build-arg:VITE_API_URL=/api
+      --output type=image,name="$CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHA",push=true
+      --import-cache type=registry,ref="$CI_REGISTRY_IMAGE/frontend:buildcache"
+      --export-cache type=registry,ref="$CI_REGISTRY_IMAGE/frontend:buildcache",mode=max
+
+image:scan:
+  stage: scan
+  image:
+    name: aquasec/trivy:0.76.2
+    entrypoint: ['']
+  variables:
+    DOCKER_CONFIG: '$CI_PROJECT_DIR/.docker'
+  needs: ['backend:image', 'frontend:image']
+  before_script:
+    - mkdir -p "$DOCKER_CONFIG"
+    - 'REGISTRY_AUTH=$(printf "%s:%s" "$CI_REGISTRY_USER" "$CI_REGISTRY_PASSWORD" | base64 | tr -d "\n")'
+    - 'printf "{\"auths\":{\"%s\":{\"auth\":\"%s\"}}}\n" "$CI_REGISTRY" "$REGISTRY_AUTH" > "$DOCKER_CONFIG/config.json"'
+  script:
+    - trivy image --scanners vuln --ignore-unfixed --severity HIGH,CRITICAL --exit-code 1 "$CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHA"
+    - trivy image --scanners vuln --ignore-unfixed --severity HIGH,CRITICAL --exit-code 1 "$CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHA"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_COMMIT_TAG'

@@ -1,4 +1,4 @@
-# Recallio — Agent Instructions
+# fest — Agent Instructions
 
 ## Project Context
 
@@ -58,7 +58,8 @@ After making changes:
 
 - Apply SOLID and Clean Architecture pragmatically, following established module patterns such as `auth`; do not add layers or abstractions just to satisfy a strict template.
 - Keep the backend a modular monolith: organize code by business module/feature, keep each module's transport, use cases, and persistence adapters within its boundary, and use Nest module exports/injection for cross-module collaboration. Do not introduce service-to-service networking or split deployment units unless explicitly requested.
-- Work on one HTTP endpoint at a time. For a task involving several endpoints, complete and validate each endpoint's vertical slice before starting the next; do not spread partial implementations across endpoints.
+- Work on one feature at a time, completing it before starting the next feature in the specification. For each feature, follow its full path from validated request/response DTOs and Swagger contract through the data model (including table design, relations, and migrations where needed), use case, persistence, module wiring, and any required frontend integration. Keep each endpoint within that feature as a sequential vertical slice; do not spread partial implementations across features or endpoints.
+- Add unit tests for critical use cases only. Prioritize meaningful behavior and edge cases over test count or coverage targets. Run the relevant tests for the completed feature and resolve failures before moving on to the next feature in the specification.
 - For each endpoint, follow the existing module's flow: validated request/response DTOs and OpenAPI metadata -> controller -> use case -> DAO/repository contract and implementation -> module wiring. Match the established naming and folder conventions (use `auth` as the reference).
 - Controllers own HTTP routing, transport validation/mapping, status codes, and response shaping; they must not contain business workflows or access Prisma directly.
 - Use cases own application/business orchestration and depend on DAO/repository contracts rather than Prisma. DAOs/repositories own persistence queries and Prisma-specific mapping. Keep request/response DTOs separate from persistence models; do not expose Prisma records as API contracts.

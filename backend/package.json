@@ -1,7 +1,7 @@
 {
   "name": "@fest/backend",
   "version": "0.0.1",
-  "description": "Recallio NestJS API starter",
+  "description": "Fest NestJS API starter",
   "author": "",
   "private": true,
   "type": "module",
@@ -32,7 +32,7 @@
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "7",
     "bcrypt": "^6.0.0",
-    "dotenv": "^18.0.1",
+    "dotenv": "^18.0.10",
     "helmet": "^8.3.0",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",

@@ -1,114 +1,163 @@
-# Recallio — Hackathon Starter
+# fest
 
-A deliberately slimmed-down Recallio workspace. The existing Bun monorepo layout and core tooling remain; product/dashboard integrations and other application-specific business features have been removed.
+Reusable full-stack starter built as a Bun workspace monorepo.
 
-## Included
+- **Backend:** NestJS 12, Prisma 7, PostgreSQL, JWT authentication, Swagger, and an optional Claude integration.
+- **Frontend:** React 19, Vite, and React Router.
+- **Shared:** workspace package for validation schemas and generated API types.
 
-- **Backend:** NestJS 12, configuration, Prisma/PostgreSQL, Swagger, health checks, rate limiting, JWT authentication, and a generic Claude adapter.
-- **Modules retained:** `user`, `health`, and `claude`.
-- **Authentication:** email/password registration and login, bcrypt password hashing, signed JWT access tokens, and a Passport JWT guard.
-- **Frontend:** Vite + React with only registration and login pages.
-- **Shared workspace:** a small shared package skeleton.
+## Get started
 
-## Removed
+Choose **Local development** to run the backend and frontend directly with Bun, or **Docker** to build and run the whole stack in containers.
 
-Shopify OAuth/API/synchronization, product/catalog/review flows, dashboard/settings/integrations pages, Clerk integration, Clerk-specific skills/configuration, and generated API contracts tied to the removed business features.
+### Install Bun
 
-## Requirements
+The local development workflow uses Bun workspaces and `bun.lock`. If you have npm, install Bun with:
+
+```bash
+npm install -g bun
+```
+
+Alternatively, use the [official Bun installer](https://bun.sh/docs/installation). Verify the installation:
+
+```bash
+bun --version
+```
+
+Use Bun for the repository commands below. npm is only an option for installing Bun itself.
+
+## Local development
+
+### Prerequisites
 
 - Bun 1.4+
 - Node.js 22+
-- PostgreSQL
-- An Anthropic API key only when calling the Claude module
+- PostgreSQL 16, running locally or in Docker
 
-## Setup
+### 1. Install dependencies
 
-1. Install workspace dependencies:
+From the repository root:
 
-   ```bash
-   bun install
-   ```
+```bash
+bun install --frozen-lockfile
+bun run shared:build
+```
 
-   The source repository's lockfile was not carried over because the Clerk dependencies were replaced with JWT dependencies. `bun install` creates a fresh `bun.lock` for this starter.
+### 2. Start PostgreSQL
 
-2. Configure the backend:
+Use a local PostgreSQL instance, or start one in Docker:
 
-   ```bash
-   cp backend/.env.example backend/.env
-   ```
+```bash
+docker run --name fest-postgres \
+  -e POSTGRES_DB=fest \
+  -e POSTGRES_USER=fest \
+  -e POSTGRES_PASSWORD=fest-local-password \
+  -p 5432:5432 \
+  -d postgres:16.15-alpine3.23
+```
 
-   Set `DATABASE_URL` and a strong random `JWT_SECRET` (at least 32 characters). `ANTHROPIC_API_KEY` is optional unless you use Claude.
+### 3. Configure and prepare the backend
 
-3. Generate Prisma Client and apply the initial migration:
+```bash
+cp backend/.env.example backend/.env
+```
 
-   ```bash
-   cd backend
-   bunx prisma generate --config prisma7.config.ts
-   bunx prisma migrate deploy --config prisma7.config.ts
-   cd ..
-   ```
+In `backend/.env`, set `DATABASE_URL` to match your PostgreSQL credentials and set `JWT_SECRET` to a random value of at least 32 characters. For the Docker command above, the connection URL is:
 
-4. Configure the frontend:
+```dotenv
+DATABASE_URL=postgresql://fest:fest-local-password@localhost:5432/fest?schema=public
+```
 
-   ```bash
-   cp frontend/.env.example frontend/.env.local
-   ```
+Generate Prisma Client and apply migrations:
 
-5. Start the backend and frontend in separate terminals:
+```bash
+cd backend
+bunx prisma generate --config prisma7.config.ts
+bunx prisma migrate deploy --config prisma7.config.ts
+cd ..
+```
 
-   ```bash
-   bun run backend:dev
-   bun run frontend:dev
-   ```
+`ANTHROPIC_API_KEY` is optional and only needed for the Claude integration.
 
-## API
+### 4. Configure and run the frontend
 
-The backend uses the `/api` global prefix.
+```bash
+cp frontend/.env.example frontend/.env.local
+```
 
-| Method | Endpoint | Description |
+The default `VITE_API_URL` points to `http://localhost:3000/api`. In separate terminals at the repository root, start the backend and frontend:
+
+```bash
+bun run backend:dev
+```
+
+```bash
+bun run frontend:dev
+```
+
+Open the URL printed by Vite (normally `http://localhost:5173`). The backend serves the API at `http://localhost:3000/api`, Swagger UI at `http://localhost:3000/docs`, and the OpenAPI document at `http://localhost:3000/api-json`.
+
+## Docker
+
+### Prerequisites
+
+- Docker Engine with the Docker Compose plugin, or Docker Desktop
+
+Create `backend/.env.docker` from the `.env.docker` section in `backend/.env.example`, then set a URL-safe PostgreSQL password and a random `JWT_SECRET` of at least 32 characters. If you change `FRONTEND_PORT`, also set `FRONTEND_URL` to the matching browser origin. Keep this file private; `.env.docker` files are ignored by Git.
+
+The Docker configuration needs these variables:
+
+```dotenv
+POSTGRES_DB=fest
+POSTGRES_USER=fest
+POSTGRES_PASSWORD=replace-with-a-local-url-safe-password
+JWT_SECRET=replace-with-a-random-secret-at-least-32-characters
+JWT_EXPIRES_IN_SECONDS=86400
+FRONTEND_PORT=80
+BACKEND_PORT=3000
+FRONTEND_URL=http://localhost
+ANTHROPIC_API_KEY=
+```
+
+From the repository root, build and start the stack:
+
+```bash
+docker compose --env-file ./backend/.env.docker up --build
+```
+
+Compose starts PostgreSQL, waits for its health check, applies Prisma migrations, then starts the backend and frontend. Open `http://localhost` (or the port configured by `FRONTEND_PORT`). The API is also available at `http://localhost:3000/api` by default, and Swagger UI at `http://localhost/docs`.
+
+Stop the stack with `Ctrl+C`, then run:
+
+```bash
+docker compose --env-file ./backend/.env.docker down
+```
+
+The database volume is retained when the stack is stopped. `ANTHROPIC_API_KEY` is optional unless you use the Claude integration.
+
+## Useful commands
+
+Run these from the repository root:
+
+| Command | Purpose |
+| --- | --- |
+| `bun run backend:test` | Run backend tests with coverage |
+| `bun run backend:lint` | Lint backend source |
+| `bun run backend:build` | Build the backend |
+| `bun run frontend:lint` | Lint the frontend |
+| `bun run frontend:build` | Type-check and build the frontend |
+
+## API routes
+
+The backend uses the `/api` prefix.
+
+| Method | Route | Description |
 | --- | --- | --- |
 | `GET` | `/api/health` | Database-backed health check |
-| `POST` | `/api/auth/register` | Create a user and issue a JWT |
-| `POST` | `/api/auth/login` | Verify credentials and issue a JWT |
-| `GET` | `/api/auth/me` | Return the authenticated JWT subject (Bearer token required) |
+| `POST` | `/api/auth/register` | Register a user and issue a JWT |
+| `POST` | `/api/auth/login` | Authenticate and issue a JWT |
+| `GET` | `/api/auth/me` | Return the authenticated user (Bearer token required) |
 
-Registration and login accept JSON bodies:
+Registration requires `email` and `password`; `firstName` and `lastName` are optional. Login accepts `email` and `password`. The frontend stores the access token in `localStorage` for this starter.
 
-```json
-{
-  "email": "you@example.com",
-  "password": "a-strong-password",
-  "firstName": "Alex",
-  "lastName": "Morgan"
-}
-```
-
-The login endpoint only needs `email` and `password`. Tokens are returned as `accessToken` with `tokenType: "Bearer"`. The frontend stores the access token in `localStorage` for the hackathon starter; use an HttpOnly secure cookie for a production browser application.
-
-Swagger UI is available at `http://localhost:3000/docs`.
-
-## Workspace layout
-
-```text
-recallio/
-├── backend/
-│   └── src/
-│       ├── auth/          # JWT auth controller, service, strategy, and guard
-│       ├── common/        # Shared request types
-│       ├── config/        # Environment validation
-│       ├── modules/
-│       │   ├── claude/    # Generic Anthropic client adapter
-│       │   ├── health/    # Health endpoint
-│       │   └── user/      # User persistence
-│       └── prisma/        # Schema, client service, migrations
-├── frontend/
-│   └── src/features/auth/pages/
-│       ├── LoginPage.tsx
-│       └── SignupPage.tsx
-├── shared/
-└── package.json
-```
-
-## Environment variables
-
-See `backend/.env.example` and `frontend/.env.example`. Never commit real credentials or `.env` files.
+Do not commit `.env` files or real credentials.

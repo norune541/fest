@@ -24,7 +24,7 @@ Backend uses NestJS and Prisma 7. The frontend uses React and Vite. Keep Login, 
 
 ## Brand Commitments
 
-Use the name fest. Do not use Recallio branding.
+Use the name fest consistently.
 
 ## Evidence on Hand
 
