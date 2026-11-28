@@ -86,6 +86,7 @@ frontend:verify:
       artifacts: true
   script:
     - bun run frontend:lint
+    - bun run frontend:test
     - bun run frontend:build
 
 .build-image:
