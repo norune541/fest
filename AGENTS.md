@@ -1,143 +1,62 @@
 # fest — Agent Instructions
 
-## Project Context
+## Project snapshot
 
-- This repository is a Bun-based monorepo.
-- Backend: NestJS.
-- Database access: Prisma 7.
-- Frontend: inspect the actual frontend package before choosing framework-specific APIs.
-- Read the relevant package.json, configuration files, and existing implementation before changing code.
-- Existing project architecture takes precedence over generic examples.
+- Bun workspace monorepo with `backend`, `frontend`, and `shared` packages. Use Bun and the scripts in the root/package manifests.
+- Backend: NestJS 12, PostgreSQL, Prisma 7 (schema at `backend/src/prisma/schema.prisma`, config at `backend/prisma7.config.ts`). Prisma Client is generated under `backend/src/generated/prisma`.
+- Frontend: React 19, Vite 8, React Router 7, Tailwind CSS 4, Base UI and shadcn tooling. Inspect the installed package and existing components before using framework APIs.
+- Shared package exports Zod 4 auth schemas and generated OpenAPI types. Build it with `bun run shared:build`.
+- Product direction is an AI-supported learning experience. The landing page currently presents a demo learning flow; backend currently implements auth, user persistence and health checks. Claude client/adapter providers exist, but there is no learning-session API or persisted learning domain yet. Keep `PRODUCT.md` aligned with the implementation and label concepts/demos clearly.
 
 ## Skills
 
-- Before addressing each user request, classify its scope and consult the matching skill group under `.agents/skills/`:
-  - `backend/` for NestJS modules and endpoints, authentication, persistence/Prisma, backend tests, API contracts, CI/CD, Docker, deployment, and infrastructure.
-  - `frontend/` for browser, mobile, and desktop interfaces; React, components, UX, accessibility, visual design, styling, and motion.
-  - `product/` for product discovery, user/problem research, requirements, prioritization, product strategy, and business models.
-- Read only the `SKILL.md` files relevant to the request, plus their referenced local guidance when needed. Also read any nested `AGENTS.md` that applies to the target.
-- For work spanning groups, consult each relevant group. Classify by the work being requested, not only by the technology mentioned.
-- The `product/` group is currently empty: use the supplied brief and project rules for product work, and do not substitute an unrelated backend or frontend skill.
+- Skills live under `.agents/skills/{backend,frontend,product}`. Read only the relevant skill(s) and any guidance they reference before work; skills are tools for the task, not a substitute for repository conventions.
+- Backend skills include `nestjs`, `nestjs-feature`, `nestjs-auth`, `nestjs-production`, `nestjs-testing`, and `devops-engineer`.
+- Frontend skills include `web-ui-design`, `design-taste-frontend`, `impeccable`, `shadcn`, `landing-page-*`, `scroll-motion`, `mobile-design`, and focused UI skills. Choose by requested work; do not apply an aesthetic skill just because it exists.
+- Product skills include `define-*`, `discover-*`, `foundation-*`, `deliver-*`, `measure-*`, `iterate-*`, `tool-*`, and `utility-*` skills. Select only the one matching the requested artifact or decision.
+- `.agents/skills/product` is populated. Do not describe it as empty. For work spanning groups, consult each relevant group.
 
-## Mandatory Workflow
+## Before changing code
 
-Before making changes:
+1. Read this file and any applicable nested `AGENTS.md`.
+2. Inspect the target, its callers/tests, package scripts, relevant configuration and installed dependency versions. Follow the existing implementation rather than assuming generic examples apply.
+3. Check `git status` and preserve user changes. Make the smallest focused change.
+4. Consult official framework documentation when an API is uncertain.
 
-1. Read this file and any nested AGENTS.md files relevant to the target.
-2. Inspect the target module, its callers, related tests, and package configuration.
-3. Identify existing architectural and naming conventions.
-4. Check the installed dependency versions. Do not assume the latest version.
-5. For framework-specific APIs, consult the matching official documentation when uncertain.
-6. Make the smallest change that solves the requested problem.
+## General
 
-After making changes:
+- TypeScript is the default. Preserve strict typing; do not introduce `any`, `@ts-ignore`, `@ts-nocheck`, or lint suppressions to hide errors.
+- Avoid unnecessary dependencies, abstraction, unrelated rewrites, or dependency upgrades.
+- Handle errors explicitly and keep business logic out of transport and generic UI layers.
+- Never print, commit, or expose secrets. Do not weaken auth, validation, or CORS to make work pass.
+- Do not commit, push, reset, or clean unless explicitly requested. Do not run destructive commands without authorization.
 
-1. Run the narrowest relevant test or validation command.
-2. Run the relevant package lint and typecheck commands when available.
-3. Review the final diff.
-4. Report what changed and which checks were actually executed.
-5. Explicitly report checks that could not be run.
+## Backend and data
 
-## General Engineering Rules
+- Keep the backend a modular monolith organized by business feature. Keep transport, application/use cases, and persistence adapters within module boundaries; use Nest exports/injection for cross-module collaboration.
+- Follow the established `auth` vertical slice and naming: shared validation/DTO and Swagger contract → controller → use case → DAO/repository contract and implementation → module wiring. Complete one feature slice at a time.
+- Controllers own HTTP mapping, status codes and response shaping; never put workflows or Prisma queries in controllers. Use cases depend on repository/DAO contracts. Persistence adapters own Prisma queries and mapping. Keep API DTOs separate from database records.
+- Keep module internals private. Use guards for access decisions and interceptors for cross-cutting behavior; follow existing exception handling.
+- Reusable request validation belongs in `shared/src/schemas`, exported from `shared/src/index.ts`; controllers use the existing `StandardSchemaValidationPipe` and frontend forms use the same Zod schema. Keep config parsing at the backend config boundary.
+- Before database work, inspect the Prisma 7 schema, config, generated-client imports, adapter setup, migrations and existing transaction boundaries. Do not edit generated files manually or replace the configured generator/adapter.
+- Add focused unit tests for critical use cases and important edge cases, following existing Vitest patterns.
 
-- TypeScript is the default language for application code.
-- Preserve strict typing. Do not introduce `any` to silence errors.
-- Do not use `@ts-ignore`, `@ts-nocheck`, or disable ESLint rules to hide problems.
-- Do not add dependencies when existing project functionality is sufficient.
-- Do not upgrade dependencies unless explicitly requested or required to fix a verified compatibility issue.
-- Do not rewrite unrelated files.
-- Do not duplicate existing utilities, services, or abstractions.
-- Follow existing import conventions and module boundaries.
-- Handle errors explicitly; do not silently swallow exceptions.
-- Keep functions focused and avoid unnecessary abstraction.
-- Do not claim that tests, lint, builds, or commands passed unless they were executed.
+## Frontend
 
-## Package Manager
+- Use feature-based organization: feature-specific pages, components, hooks, API functions and artwork stay in their feature; genuinely shared capabilities belong in `common`.
+- Reuse existing `frontend/src/common/hooks/responsive` hooks, shared API clients (`publicApi` / `protectedApi`), and UI components. Do not add local `matchMedia`, clients, fetch wrappers, or duplicated auth/base URL configuration when shared APIs cover the need.
+- Follow existing Tailwind utility styling and inspect `frontend/src/index.css`, `frontend/components.json`, package config and shared components before UI work. Preserve established semantic theme tokens, responsiveness and accessibility; do not add page CSS files or one-off design tokens.
+- Validate forms with shared Zod schemas, display field errors from `safeParse`, and submit parsed values. Keep native input types/autocomplete and use `noValidate` when native validation would bypass shared validation.
+- Keep large SVG artwork in feature `illustrations` folders (or `common` when shared); keep hooks, logic and presentation in their corresponding files.
 
-- Use Bun for repository commands.
-- Prefer existing root scripts and workspace scripts.
-- Inspect package.json before inventing commands.
-- Do not introduce npm or pnpm lockfiles into this repository.
-- Do not run destructive commands without explicit authorization.
+## API contract generation
 
-## Backend Rules
+- Nest Swagger DTOs and response metadata are the API contract source. Use `openapi-fetch` and `shared/src/types/api.d.ts` for typed frontend paths, inputs and outputs; never hand-edit generated declarations.
+- For HTTP endpoint changes, first align DTOs, runtime validation and Swagger metadata. After implementation, ensure the backend is serving Swagger at `http://localhost:3000/api-json`, then run sequentially `bun run api:generate` and `bun run shared:build` before implementing frontend callers.
+- Keep the root scripts as the single OpenAPI generation flow.
 
-- Apply SOLID and Clean Architecture pragmatically, following established module patterns such as `auth`; do not add layers or abstractions just to satisfy a strict template.
-- Keep the backend a modular monolith: organize code by business module/feature, keep each module's transport, use cases, and persistence adapters within its boundary, and use Nest module exports/injection for cross-module collaboration. Do not introduce service-to-service networking or split deployment units unless explicitly requested.
-- Work on one feature at a time, completing it before starting the next feature in the specification. For each feature, follow its full path from validated request/response DTOs and Swagger contract through the data model (including table design, relations, and migrations where needed), use case, persistence, module wiring, and any required frontend integration. Keep each endpoint within that feature as a sequential vertical slice; do not spread partial implementations across features or endpoints.
-- Add unit tests for critical use cases only. Prioritize meaningful behavior and edge cases over test count or coverage targets. Run the relevant tests for the completed feature and resolve failures before moving on to the next feature in the specification.
-- For each endpoint, follow the existing module's flow: validated request/response DTOs and OpenAPI metadata -> controller -> use case -> DAO/repository contract and implementation -> module wiring. Match the established naming and folder conventions (use `auth` as the reference).
-- Controllers own HTTP routing, transport validation/mapping, status codes, and response shaping; they must not contain business workflows or access Prisma directly.
-- Use cases own application/business orchestration and depend on DAO/repository contracts rather than Prisma. DAOs/repositories own persistence queries and Prisma-specific mapping. Keep request/response DTOs separate from persistence models; do not expose Prisma records as API contracts.
-- Keep each module's internals private by default. Cross-module calls go through explicitly exported providers/contracts; do not reach into another module's DAO or Prisma tables directly.
-- Controllers handle HTTP transport concerns.
-- Use cases/providers contain application logic; follow the repository's existing use-case pattern rather than creating a generic service layer for every endpoint.
-- DTOs or schemas validate external input at application boundaries.
-- Keep reusable request/input validation schemas in `shared/src/schemas` and export them from `shared/src/index.ts`. Backend controllers must validate with those shared schemas (using the existing `StandardSchemaValidationPipe`); frontend forms must validate with the same shared Zod schemas. Do not recreate equivalent validation rules separately on either side. Keep environment/configuration parsing local to the backend configuration boundary.
-- Use guards for authorization and request-access decisions.
-- Use interceptors for cross-cutting request/response behavior.
-- Use exception filters only where the existing error-handling architecture requires them.
-- Do not access Prisma directly from controllers.
-- Follow existing DAO/repository conventions.
+## Verification and completion
 
-## Prisma Rules
-
-- This project uses Prisma 7.
-- Read the existing Prisma schema, generated-client imports, adapter setup, and Prisma config before changing database code.
-- Do not replace the configured Prisma generator or database adapter with an older setup.
-- Do not assume the default Prisma config filename.
-- Do not change schema, migrations, or generated-client paths without understanding their impact.
-- Do not edit generated Prisma files manually.
-- Preserve existing transaction boundaries.
-- Use the project's existing Prisma 7 configuration and commands.
-
-## Frontend Rules
-
-- Use feature-based architecture: keep feature-specific pages, rendering components, hooks, API calls, and illustrations inside that feature. Put genuinely shared UI components, hooks, types, and utilities in `common`; do not duplicate a shared capability in features.
-- Use the existing shared breakpoint hooks in `frontend/src/common/hooks/responsive` for responsive behavior. Do not add component-local `matchMedia` logic or new breakpoint hooks unless the shared API is demonstrably insufficient; extend the common hook only when needed by multiple features.
-- Style React components with Tailwind utility classes in TSX. Do not add component/page `.css` files, CSS modules, styled-components, or inline style objects for ordinary styling. Keep global CSS limited to the existing Tailwind entry point, resets, theme tokens, and truly global rules that utilities cannot express; use the project's semantic theme tokens instead of arbitrary colors.
-- Before styling or redesigning a page, inspect `frontend/src/index.css` and existing shared UI components to identify the project's color, typography, radius, and other design tokens. Use those same Tailwind theme utilities (`bg-background`, `text-foreground`, `bg-primary`, `border-border`, etc.) so features stay visually consistent. Do not invent feature-specific palettes, fonts, shadows, radii, or duplicate CSS variables. If a needed token is missing, explain the gap and update the shared theme centrally instead of adding a one-off value to the feature; get the user's review before writing that theme change.
-- Validate form input with the corresponding Zod schema exported from `@fest/shared` (`shared/src/schemas`). Use `safeParse`/`parse` results to show field-level errors and submit only parsed output; do not rely on browser-only constraints or duplicate schema rules in the page. Keep native input types and autocomplete hints for browser ergonomics, but use `noValidate` where necessary so native submit validation does not bypass the shared Zod validation.
-- Keep large SVG artwork out of page/layout render files. Put feature-specific SVGs in a dedicated feature folder (for example, `features/<feature>/illustrations`); put shared artwork in `common`.
-- Keep hooks, page logic, and layout/presentation rendering in their corresponding folders instead of growing a single component or file.
-- Inspect package.json, components.json, Tailwind configuration, and existing components before implementing UI.
-- Follow the installed shadcn/ui base library and component APIs.
-- Reuse existing UI components before creating new ones.
-- Keep application-specific business logic outside generic UI primitives.
-- Use semantic theme tokens instead of arbitrary hardcoded colors.
-- Preserve responsive behavior and accessibility.
-- Do not replace existing design-system conventions without explicit approval.
-
-### Frontend API and OpenAPI Rules
-
-- Use `openapi-fetch` with the repository's generated OpenAPI `.d.ts` schema for typed endpoint paths, request bodies, and responses. The Nest Swagger document is the contract source; keep endpoint DTOs and response metadata accurate so the generated schema reflects the API.
-- Inspect and use the existing shared clients in `frontend/src/common/api` (`publicApi` or `protectedApi`, as appropriate). Do not call `createClient`, construct fetch wrappers, or repeat base URL/auth configuration in a feature or component.
-- Keep feature API functions in their feature module and make requests through the shared client. Reuse shared API functions where appropriate rather than duplicating requests.
-- Whenever creating or changing an HTTP endpoint, first create or update its endpoint DTOs and Swagger request/response metadata in the owning backend feature, keeping runtime validation aligned with the documented contract. Do not skip the DTO/OpenAPI step or rely on inferred controller types alone.
-- After the endpoint implementation and Swagger metadata are complete, start/refresh the backend as needed and ensure its Swagger JSON is available at the URL configured by the root script. Then run these existing root scripts sequentially: `bun run api:generate`, followed by `bun run shared:build`. The generator fetches `http://localhost:3000/api-json` and writes `shared/src/types/api.d.ts`; generation requires the backend to be running on that address. Do not continue to frontend callers until generation and shared build complete successfully.
-- Do not hand-edit generated declarations or invent handwritten request/response types when the generated contract can provide them. Do not call `createClient`, construct fetch wrappers, or repeat base URL/auth configuration in a feature or component.
-- Before changing OpenAPI generation, inspect the schema location and root/package scripts. Keep one canonical shared generation flow; do not create per-feature generated files or one-off scripts.
-
-## Security
-
-- Never print, commit, or expose secrets, API keys, access tokens, or private environment values.
-- Do not weaken authentication, authorization, validation, or CORS policies to make a test pass.
-- Do not log passwords, tokens, or sensitive request data.
-
-## Git Safety
-
-- Never discard user changes.
-- Inspect git status before modifying files.
-- Do not use git reset --hard, git clean -fd, or force-push unless explicitly authorized.
-- Do not commit or push unless explicitly requested.
-- Keep changes focused and reviewable.
-
-## Completion Report
-
-At the end of a task, report:
-
-- Files changed.
-- What was changed and why.
-- Commands actually executed.
-- Test/lint/typecheck results.
-- Remaining risks or unverified assumptions.
+- Run the narrowest relevant checks, then available package lint/typecheck/build checks appropriate to the change. Do not run unrelated or expensive checks for documentation-only work.
+- Review the final diff. Report changed files, rationale, commands actually executed and results, plus material unverified assumptions. Never claim checks passed unless they ran.
+- Useful root scripts: `backend:test`, `backend:lint`, `backend:build`, `frontend:lint`, `frontend:build`, `shared:build`, `api:generate`.
