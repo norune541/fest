@@ -1,6 +1,6 @@
 export function MobileLearningScene() {
   return (
-    <svg className="pointer-events-none absolute -right-2 bottom-3 h-32 w-[13.5rem]" viewBox="0 0 320 190" fill="none" aria-hidden="true">
+    <svg className="pointer-events-none absolute -right-2 -bottom-8 h-32 w-[13.5rem]" viewBox="0 0 320 190" fill="none" aria-hidden="true">
       <circle cx="245" cy="57" r="39" fill="#FFD47A" fillOpacity=".9" />
       <circle cx="245" cy="57" r="52" stroke="white" strokeOpacity=".3" />
       <path d="M0 149C58 122 100 164 159 139S270 122 320 142V190H0V149Z" fill="#9EA1FF" fillOpacity=".36" />
