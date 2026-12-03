@@ -1,16 +1,19 @@
 import type { ReactNode } from 'react';
+import type { CSSProperties } from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 type ScrollRevealProps = {
   children: ReactNode;
   className?: string;
+  delay?: number;
+  direction?: 'left' | 'right' | 'up';
 };
 
-export function ScrollReveal({ children, className = '' }: ScrollRevealProps) {
+export function ScrollReveal({ children, className = '', delay = 0, direction = 'up' }: ScrollRevealProps) {
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
 
   return (
-    <div ref={ref} className={`motion-reduce:animate-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${isVisible ? 'animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both' : 'translate-y-4 opacity-0'} ${className}`}>
+    <div ref={ref} style={{ '--welcome-reveal-delay': `${delay}ms` } as CSSProperties} className={`welcome-reveal welcome-reveal-from-${direction} ${isVisible ? 'is-visible' : ''} ${className}`}>
       {children}
     </div>
   );

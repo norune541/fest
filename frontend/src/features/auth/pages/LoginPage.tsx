@@ -1,5 +1,6 @@
 import { Eye, EyeOff, LoaderCircle } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { loginSchema, type LoginDto } from '@fest/shared';
@@ -13,7 +14,11 @@ import { useLogin } from '../hooks/auth/useLogin';
 
 export function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
   const login = useLogin();
+  useEffect(() => {
+    if (login.isSuccess) navigate('/dashboard', { replace: true });
+  }, [login.isSuccess, navigate]);
   const {
     register,
     handleSubmit,

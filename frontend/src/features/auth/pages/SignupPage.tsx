@@ -1,7 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Eye, EyeOff, LoaderCircle } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { registerSchema, type RegisterDto } from '@fest/shared';
 
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -19,7 +20,11 @@ import { useRegister } from '../hooks/auth/useRegister';
 
 export function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
   const register = useRegister();
+  useEffect(() => {
+    if (register.isSuccess) navigate('/dashboard', { replace: true });
+  }, [register.isSuccess, navigate]);
   const {
     register: registerField,
     handleSubmit,

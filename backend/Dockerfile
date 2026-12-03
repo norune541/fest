@@ -30,7 +30,7 @@ COPY backend/package.json ./backend/package.json
 COPY frontend/package.json ./frontend/package.json
 COPY shared/package.json ./shared/package.json
 
-RUN bun install --frozen-lockfile --production
+RUN bun install --production
 
 COPY --from=build /app/backend/dist ./backend/dist
 COPY --from=build /app/shared/dist ./shared/dist

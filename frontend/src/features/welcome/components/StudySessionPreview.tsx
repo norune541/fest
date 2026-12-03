@@ -9,6 +9,7 @@ type Lesson = {
   question: string;
   answer: string;
   next: string;
+  progress: number;
 };
 
 type StudySessionPreviewProps = {
@@ -60,10 +61,10 @@ export function StudySessionPreview({ activeTab, onTabChange, activeLesson, comp
         <div className="min-w-0 px-[clamp(16px,2.6vw,31px)] pb-[18px] pt-6 max-md:px-4 max-md:pb-4 max-md:pt-[18px]" id="lesson-panel" role="tabpanel" aria-labelledby={`lesson-tab-${activeTab}`}>
           <div className="flex items-center justify-between text-xs font-semibold text-secondary"><span>{activeLesson.unit}</span><span className="font-mono text-[10px] tracking-[.08em] text-primary-foreground/65">ПРИМЕР УРОКА</span></div>
           <h3 className="mt-3 max-w-[420px] text-[clamp(19px,2.3vw,28px)] font-medium leading-[1.16] tracking-[-.045em] text-primary-foreground max-md:text-[clamp(20px,6vw,27px)]">{activeLesson.title}</h3>
-          <div className="my-5 h-[3px] bg-primary-foreground/10"><span className="block h-full w-[42%] bg-accent" /></div>
-          <div className="mb-2.5 flex items-start gap-2.5"><span className="grid size-[26px] shrink-0 place-items-center rounded-md border border-primary-foreground/15 text-secondary"><MessageCircle size={15} /></span><div className="min-w-0"><span className="font-mono text-[10px] tracking-[.08em] text-primary-foreground/65">ВОПРОС УЧЕНИКА</span><p className="mt-1 text-[13px] leading-snug text-primary-foreground">{activeLesson.question}</p></div></div>
-          <div className="ml-9 rounded-md border border-accent/20 bg-accent/[.07] p-3 max-md:ml-0"><div className="flex items-center gap-2"><span className="grid size-[21px] place-items-center rounded-md bg-accent/15 text-accent"><Lightbulb size={14} /></span><b className="text-xs font-semibold">Подсказка ИИ</b><small className="ml-auto text-[10px] text-primary-foreground/65">по теме урока</small></div><p className="mt-2 text-[13px] leading-relaxed text-primary-foreground/85">{activeLesson.answer}</p></div>
-          <p className="ml-9 mt-3 flex items-start gap-2 text-[13px] leading-relaxed text-primary-foreground/80 max-md:ml-0"><ArrowRight aria-hidden="true" className="mt-0.5 size-3 shrink-0 text-accent" />{activeLesson.next}</p>
+          <div className="my-5 h-[3px] bg-primary-foreground/10"><span className="welcome-progress block h-full origin-left bg-accent" style={{ transform: `scaleX(${activeLesson.progress})` }} /></div>
+          <div key={`${activeTab}-question`} className="welcome-panel-enter-from-right mb-2.5 flex items-start gap-2.5"><span className="grid size-[26px] shrink-0 place-items-center rounded-md border border-primary-foreground/15 text-secondary"><MessageCircle size={15} /></span><div className="min-w-0"><span className="font-mono text-[10px] tracking-[.08em] text-primary-foreground/65">ВОПРОС УЧЕНИКА</span><p className="mt-1 text-[13px] leading-snug text-primary-foreground">{activeLesson.question}</p></div></div>
+          <div key={`${activeTab}-hint`} className="welcome-panel-enter-from-left ml-9 rounded-md border border-accent/20 bg-accent/[.07] p-3 max-md:ml-0"><div className="flex items-center gap-2"><span className="grid size-[21px] place-items-center rounded-md bg-accent/15 text-accent"><Lightbulb size={14} /></span><b className="text-xs font-semibold">Подсказка ИИ</b><small className="ml-auto text-[10px] text-primary-foreground/65">по теме урока</small></div><p className="mt-2 text-[13px] leading-relaxed text-primary-foreground/85">{activeLesson.answer}</p></div>
+          <p key={`${activeTab}-next`} className="welcome-panel-enter-from-right welcome-panel-enter-delay-2 ml-9 mt-3 flex items-start gap-2 text-[13px] leading-relaxed text-primary-foreground/80 max-md:ml-0"><ArrowRight aria-hidden="true" className="mt-0.5 size-3 shrink-0 text-accent" />{activeLesson.next}</p>
         </div>
       </div>
     </div>

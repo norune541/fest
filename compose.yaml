@@ -31,6 +31,21 @@ services:
         condition: service_healthy
     restart: 'no'
 
+  seed:
+    image: fest-backend:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: production
+    working_dir: /app/backend
+    command: ['bun', 'run', 'seed:deploy']
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-fest}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-fest}?schema=public
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: 'no'
+
   backend:
     image: fest-backend:local
     build:
@@ -52,6 +67,8 @@ services:
       db:
         condition: service_healthy
       migrate:
+        condition: service_completed_successfully
+      seed:
         condition: service_completed_successfully
     healthcheck:
       test:

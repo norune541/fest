@@ -125,7 +125,7 @@ From the repository root, build and start the stack:
 docker compose --env-file ./backend/.env.docker up --build
 ```
 
-Compose starts PostgreSQL, waits for its health check, applies Prisma migrations, then starts the backend and frontend. Open `http://localhost` (or the port configured by `FRONTEND_PORT`). The API is also available at `http://localhost:3000/api` by default, and Swagger UI at `http://localhost/docs`.
+Compose starts PostgreSQL, waits for its health check, applies Prisma migrations, runs the backend's `seed:deploy` script, then starts the backend and frontend. Open `http://localhost` (or the port configured by `FRONTEND_PORT`). The API is also available at `http://localhost:3000/api` by default, and Swagger UI at `http://localhost/docs`.
 
 Stop the stack with `Ctrl+C`, then run:
 
