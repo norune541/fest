@@ -13,7 +13,7 @@ export const envSchema = z.object({
     .min(32, 'JWT_SECRET must contain at least 32 characters'),
   JWT_EXPIRES_IN_SECONDS: z.coerce.number().int().positive().default(86_400),
   ANTHROPIC_API_KEY: z.string().optional(),
-  CLAUDE_MODEL: z.string().default('claude-3-5-haiku-latest'),
+  CLAUDE_MODEL: z.string().default('claude-haiku-5-5'),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;
